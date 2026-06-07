@@ -1,0 +1,6 @@
+{
+  "name": "VeloTrade",
+  "description": "The Gold Standard for Elite Pre-Owned Sports Bikes. Buy, sell, and inspect high-performance road, mountain, and hybrid bikes with total transparency.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
