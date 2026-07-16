@@ -1,0 +1,54 @@
+@baseUrl = http://localhost:8080
+@token = paste_access_token_here
+
+### Login Seller
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "seller@sportbike.local",
+  "password": "Seller@123"
+}
+
+### Danh sách brand
+GET {{baseUrl}}/api/lookups/brands
+
+### Tìm kiếm tin công khai
+GET {{baseUrl}}/api/listings?keyword=Giant&minPrice=10000000&inspectedOnly=false
+
+### Đăng tin (thay brandId/categoryId theo dữ liệu lookup)
+POST {{baseUrl}}/api/listings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Giant TCR Advanced cũ",
+  "description": "Xe chính chủ, hoạt động tốt.",
+  "price": 28000000,
+  "negotiable": true,
+  "location": "Ho Chi Minh City",
+  "categoryId": 1,
+  "bicycle": {
+    "brandId": 2,
+    "modelName": "TCR Advanced",
+    "manufactureYear": 2022,
+    "frameSize": "M",
+    "frameMaterial": "Carbon",
+    "wheelSize": "700C",
+    "color": "Black",
+    "groupset": "Shimano 105",
+    "brakeType": "Disc",
+    "mileage": 2500,
+    "condition": "GOOD",
+    "usageHistory": "Đi cuối tuần",
+    "repairHistory": "Bảo dưỡng định kỳ"
+  },
+  "media": [
+    {
+      "mediaUrl": "https://example.com/bike.jpg",
+      "mediaType": "IMAGE",
+      "displayOrder": 0,
+      "thumbnail": true
+    }
+  ]
+}
