@@ -19,3 +19,16 @@ export interface Category { id: number; name: string; description?: string; acti
 export interface Notification { id: Id; title: string; content: string; type: string; referenceId?: Id; read: boolean; createdAt: string; readAt?: string }
 export interface ApiMessage { message: string }
 export interface ListingInput { title: string; description: string; price: number; negotiable: boolean; location: string; categoryId: number; bicycle: Bicycle; media: Media[] }
+export type InspectionStatus = 'REQUESTED' | 'ASSIGNED' | 'SCHEDULED' | 'INSPECTING' | 'NEED_MORE_INFORMATION' | 'REPORT_PENDING' | 'COMPLETED' | 'REJECTED' | 'CANCELLED';
+export type InspectionResult = 'PASSED' | 'CONDITIONALLY_PASSED' | 'FAILED';
+export type ReportStatus = 'PENDING' | 'UNDER_REVIEW' | 'RESOLVED' | 'REJECTED';
+export type DisputeStatus = 'OPEN' | 'EVIDENCE_COLLECTION' | 'WAITING_FOR_INSPECTION' | 'UNDER_REVIEW' | 'RESOLVED' | 'CLOSED' | 'APPEALED';
+export interface Participant { userId: Id; fullName: string }
+export interface Conversation { id: Id; listingId?: Id; listingTitle?: string; participants: Participant[]; active: boolean; updatedAt: string }
+export interface Message { id: Id; conversationId: Id; senderId: Id; senderName: string; content: string; messageType: MediaType; attachmentUrl?: string; sentAt: string; readAt?: string; deleted: boolean }
+export interface InspectionDetail { id?: Id; componentName: string; score: number; conditionDescription: string; issueFound: boolean; recommendation?: string }
+export interface InspectionReport { id: Id; reportCode: string; overallScore: number; result: InspectionResult; summary: string; recommendation?: string; reportFileUrl?: string; inspectedAt: string; details: InspectionDetail[]; media: Array<{ id?: Id; mediaUrl: string; mediaType: MediaType; description?: string }> }
+export interface Inspection { id: Id; requesterId: Id; listingId: Id; listingTitle: string; inspectorId?: Id; requestedDate: string; scheduledDate?: string; inspectionLocation: string; customerNote?: string; estimatedFee: number; status: InspectionStatus; report?: InspectionReport }
+export interface ViolationReport { id: Id; reporterId: Id; targetListingId?: Id; targetUserId?: Id; reason: string; description: string; evidenceUrl?: string; status: ReportStatus; adminResponse?: string; createdAt: string; resolvedAt?: string }
+export interface DisputeEvidence { id: Id; submittedById: Id; evidenceType: MediaType; description?: string; fileUrl: string; submittedAt: string }
+export interface Dispute { id: Id; orderId: Id; openedById: Id; resolvedByAdminId?: Id; supportedByInspectorId?: Id; inspectionReportId?: Id; reason: string; description: string; status: DisputeStatus; resolution?: string; refundAmount?: number; openedAt: string; resolvedAt?: string; evidence: DisputeEvidence[] }
