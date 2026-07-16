@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { getMe } from '../api/auth';
+import { useSession } from '../store/session';
 import { UserDto } from '../api/types';
 
 interface AuthContextValue {
@@ -21,11 +22,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const setToken = (token: string | null) => {
     if (token) {
       window.localStorage.setItem('token', token);
+      // set token in shared session store so api client picks it up
+      try { useSession.getState().setSession(token, null); } catch {}
       // attempt to refresh immediately when new token is set
       void refresh();
     } else {
       window.localStorage.removeItem('token');
       window.localStorage.removeItem('demoUser');
+      try { useSession.getState().clear(); } catch {}
       setUser(null);
     }
   };
@@ -63,11 +67,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(parsed);
         setError(null);
         setLoading(false);
+        try { useSession.getState().setSession(token, parsed as any); } catch {}
         return;
       }
       const me = await getMe();
       setUser(me);
       setError(null);
+      try { useSession.getState().setSession(token!, me as any); } catch {}
     } catch (err: any) {
       // If API fails but a demo user exists, use that for offline/demo mode
       const demo = window.localStorage.getItem('demoUser');
@@ -75,6 +81,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         try {
           const parsed = JSON.parse(demo) as UserDto;
           setUser(parsed);
+          try { useSession.getState().setSession(token ?? 'demo-token', parsed as any); } catch {}
           setError(null);
         } catch (e) {
           setUser(null);

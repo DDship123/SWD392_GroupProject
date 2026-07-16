@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { User } from '../types/api';
-interface SessionState { token: string | null; user: User | null; setSession: (token: string, user: User) => void; clear: () => void }
+interface SessionState { token: string | null; user: User | null; setSession: (token: string, user: User | null) => void; clear: () => void }
 const key = 'sportbike.session';
 const stored = (): { token: string | null; user: User | null } => {
 	if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
