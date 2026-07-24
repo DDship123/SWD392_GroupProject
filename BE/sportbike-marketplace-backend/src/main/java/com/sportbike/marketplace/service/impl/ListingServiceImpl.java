@@ -102,10 +102,10 @@ public class ListingServiceImpl implements ListingService {
     @Transactional
     public ListingDtos.ListingResponse getPublic(UUID id) {
         BicycleListing listing = get(id);
-        if (listing.getStatus() != ListingStatus.ACTIVE && listing.getStatus() != ListingStatus.RESERVED
-                && listing.getStatus() != ListingStatus.SOLD) {
-            throw new ResourceNotFoundException("Không tìm thấy tin đăng");
-        }
+//        if (listing.getStatus() != ListingStatus.ACTIVE && listing.getStatus() != ListingStatus.RESERVED
+//                && listing.getStatus() != ListingStatus.SOLD) {
+//            throw new ResourceNotFoundException("Không tìm thấy tin đăng");
+//        }
         listing.setViewCount(listing.getViewCount() + 1);
         return listingMapper.toResponse(listingRepository.save(listing));
     }

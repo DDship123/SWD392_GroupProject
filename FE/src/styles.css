@@ -142,7 +142,14 @@ nav a:hover, nav button:hover {
 
 /* the login CTA in nav */
 nav a.button { color: #fff; }
+nav a.button:hover {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  transform: none;
+  filter: none;
+}
 .dark nav a.button { color: #0b1120; }
+.dark nav a.button:hover { color: #0b1120; }
 
 .mobile { display: none; }
 
@@ -699,6 +706,29 @@ dd {
   box-shadow: inset 3px 0 0 var(--primary);
 }
 
+.catalog-lists {
+  display: grid;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: color-mix(in srgb, var(--danger) 10%, var(--bg-surface));
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status.active {
+  background: color-mix(in srgb, var(--success) 12%, var(--bg-surface));
+  color: var(--success);
+}
+
 .table:empty {
   display: grid;
   place-items: center;
@@ -711,13 +741,79 @@ dd {
 }
 
 /* MESSAGES */
+.chat-shell {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.conversation-list {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.conversation-list-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--primary);
+}
+
+.conversation-list button {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border-color);
+  background: transparent;
+  color: inherit;
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  padding: 16px 18px;
+  transition: var(--transition);
+}
+
+.conversation-list button:last-child { border-bottom: 0; }
+
+.conversation-list button:hover,
+.conversation-list button.active {
+  background: var(--primary-soft);
+}
+
+.conversation-list button.active {
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.conversation-list span {
+  font-weight: 700;
+}
+
+.conversation-list small {
+  color: var(--text-muted);
+}
+
+.conversation-list > .muted {
+  padding: 18px;
+  margin: 0;
+}
+
+.chat-panel {
+  min-width: 0;
+}
+
 .message-list {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  margin-top: 24px;
   padding: 24px;
-  min-height: 220px;
+  min-height: 420px;
+  max-height: 62vh;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -733,7 +829,51 @@ dd {
   line-height: 1.5;
   align-self: flex-start;
 }
-.message-list p b { color: var(--primary); }
+
+.message-list p.mine {
+  align-self: flex-end;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--primary);
+  color: white;
+}
+
+.message-list p b,
+.message-list p span {
+  display: block;
+}
+
+.message-list p b {
+  color: var(--primary);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.message-list p.mine b {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.chat-compose {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.chat-compose input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-color);
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.chat-compose input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--bg-surface);
+  box-shadow: var(--ring);
+}
 
 .actions input {
   min-width: 300px;
@@ -815,5 +955,9 @@ main > section { animation: rise 0.4s ease both; }
   .form-grid { grid-template-columns: 1fr; padding: 22px; }
   .form-grid label:has(textarea), .form-grid .check, .form-grid > .button { grid-column: auto; }
   .actions input { min-width: 0; flex: 1; }
+  .chat-shell { grid-template-columns: 1fr; }
+  .message-list { min-height: 320px; max-height: 58vh; padding: 16px; }
+  .message-list p { max-width: 92%; }
+  .chat-compose { flex-direction: column; }
   dl { grid-template-columns: 1fr; }
 }

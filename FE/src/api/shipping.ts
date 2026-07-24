@@ -1,9 +1,6 @@
-import { post, get } from './client';
+import { get } from './client';
 
-export async function getShippingQuote(payload: any) {
-  return post('/api/shipping/quote', payload);
-}
-
-export async function getShippingStatus(orderId: string | number) {
-  return get(`/api/shipping/${orderId}`);
+export async function getShippingQuote(destinationCity: string, method: string) {
+  const params = new URLSearchParams({ destinationCity, method });
+  return get(`/api/shipping/quote?${params.toString()}`);
 }

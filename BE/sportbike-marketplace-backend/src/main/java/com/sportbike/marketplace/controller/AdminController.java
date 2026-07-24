@@ -84,7 +84,7 @@ public class AdminController {
 
     @PostMapping("/brands")
     public Brand createBrand(@Valid @RequestBody BrandRequest request) {
-        return lookupService.createBrand(request.name(), request.country());
+        return lookupService.createBrand(request.name(), request.country(), null);
     }
 
     @PostMapping("/categories")

@@ -2,17 +2,16 @@ package com.sportbike.marketplace.service;
 
 import com.sportbike.marketplace.entity.Brand;
 import com.sportbike.marketplace.entity.Category;
-import com.sportbike.marketplace.exception.BusinessException;
-import com.sportbike.marketplace.repository.BrandRepository;
-import com.sportbike.marketplace.repository.CategoryRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
 public interface LookupService {
     List<Brand> brands();
     List<Category> categories();
-    Brand createBrand(String name, String country);
+    Brand createBrand(String name, String country, String logoUrl);
+    Brand updateBrand(Long id, String name, String country, String logoUrl);
+    Brand updateBrandStatus(Long id, boolean active);
     Category createCategory(String name, String description);
+    Category updateCategory(Long id, String name, String description);
+    Category updateCategoryStatus(Long id, boolean active);
 }

@@ -5,3 +5,10 @@ export const assetUrl = (url: string): string => /^https?:\/\//i.test(url) || ur
 api.interceptors.request.use((config) => { const token = useSession.getState().token; if (token) config.headers.Authorization = `Bearer ${token}`; return config; });
 api.interceptors.response.use((response) => response, (error: unknown) => { if (axios.isAxiosError(error) && error.response?.status === 401) useSession.getState().clear(); return Promise.reject(error); });
 export const body = <T>(request: Promise<{ data: T }>) => request.then((response) => response.data);
+const path = (url: string) => url.replace(/^\/?api(?=\/)/, '');
+export const request = <T>(url: string, config?: Parameters<typeof api.request>[0] & { body?: unknown }) => { const { body: payload, ...axiosConfig } = config ?? {}; return body<T>(api.request({ ...axiosConfig, url: path(url), data: axiosConfig.data ?? payload })); };
+export const get = <T>(url: string, config?: Parameters<typeof api.get>[1]) => body<T>(api.get(path(url), config));
+export const post = <T>(url: string, data?: unknown, config?: Parameters<typeof api.post>[2]) => body<T>(api.post(path(url), data, config));
+export const put = <T>(url: string, data?: unknown, config?: Parameters<typeof api.put>[2]) => body<T>(api.put(path(url), data, config));
+export const patch = <T>(url: string, data?: unknown, config?: Parameters<typeof api.patch>[2]) => body<T>(api.patch(path(url), data, config));
+export const del = <T>(url: string, config?: Parameters<typeof api.delete>[1]) => body<T>(api.delete(path(url), config));

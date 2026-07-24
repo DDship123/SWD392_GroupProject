@@ -14,6 +14,7 @@ export interface Bicycle { id?: Id; brandId: number; brandName?: string; modelNa
 export interface Listing { id: Id; sellerId: Id; sellerName: string; title: string; description: string; price: number; negotiable: boolean; location: string; status: ListingStatus; rejectionReason?: string; viewCount: number; categoryId: number; categoryName?: string; bicycle: Bicycle; media: Media[]; inspected: boolean; publishedAt?: string; createdAt: string; updatedAt: string }
 export interface Order { id: Id; orderCode: string; listingId: Id; listingTitle: string; buyerId: Id; sellerId: Id; agreedPrice: number; depositAmount: number; serviceFeeAmount: number; status: OrderStatus; deliveryMethod: DeliveryMethod; deliveryAddress?: string; buyerNote?: string; sellerNote?: string; createdAt: string; completedAt?: string }
 export interface Payment { id: Id; orderId: Id; transactionCode: string; amount: number; paymentType: string; paymentMethod: string; status: string; checkoutUrl?: string; paidAt?: string; createdAt: string }
+export interface Review { id: Id; orderId: Id; reviewerId: Id; sellerId: Id; rating: number; comment?: string; createdAt: string }
 export interface Brand { id: number; name: string; country?: string; logoUrl?: string; active: boolean }
 export interface Category { id: number; name: string; description?: string; active: boolean }
 export interface Notification { id: Id; title: string; content: string; type: string; referenceId?: Id; read: boolean; createdAt: string; readAt?: string }

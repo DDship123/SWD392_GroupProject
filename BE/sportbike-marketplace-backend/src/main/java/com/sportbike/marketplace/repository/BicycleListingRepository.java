@@ -15,4 +15,5 @@ public interface BicycleListingRepository extends JpaRepository<BicycleListing, 
     Page<BicycleListing> findByStatus(ListingStatus status, Pageable pageable);
     List<BicycleListing> findTop10ByStatusOrderByCreatedAtDesc(ListingStatus status);
     long countByStatus(ListingStatus status);
+    boolean existsByTitleIgnoreCase(String title);
 }
